@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block container %}
+  <h2 class="text-center mt-3 mx-4 px-3 py-2 bg-dark text-info rounded"> DIET [N 24 Pgs] Sports</h2>
+
+  {% for type, sports in events.items %}
+  <h3 class="text-center m-3 text-warning"><u> {{ type }} </u></h3>
+    <ul class="mx-2 text-start">
+    {% for sport in sports %}
+      <li class="text-primary"> <a href={% url 'evnt' sport.id %}>{{ sport.name }}</a> ({{ sport.time }})  </li>
+    {% endfor %}
+    </ul>
+  {% endfor %}
+{% endblock %}

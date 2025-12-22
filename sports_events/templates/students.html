@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block container %}
+  <h2 class="mt-3 mx-4 px-3 py-2 bg-dark text-info rounded"> Participants </h2>
+  <table class="table table-bordered border-primary table-striped">
+    <thead>
+      <tr>
+        <th class="p-0">No.</th>
+        <th class="p-0">Name</th>
+        <th class="p-0">Cat</th>
+        <th class="p-0">Roll</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for partcpt in partcpts %}
+      <tr>
+        <td class="p-0"> {{ partcpt.pk|add:100 }} </td>
+        <td class="p-0"> {{ partcpt.name }} </td>
+        <td class="p-0"> {{ partcpt.category }} </td>
+        <td class="p-0"> {{ partcpt.roll }} </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
