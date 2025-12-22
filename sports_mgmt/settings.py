@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -9,8 +10,8 @@ SECRET_KEY = "django-insecure-1ky-4&=es#^3g%d5q6$i&58puhzox8@q1s7(11&6q!@dw_31@1
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".ngrok-free.dev"]
+USE_NGROK = os.environ.get("USE_NGROK", "False") == "True" and os.environ.get("RUN_MAIN", None) != "true"
 
 INSTALLED_APPS = [
     "django.contrib.admin",
