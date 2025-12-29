@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %} DIET Annual Sports Results {% endblock %}
+
+{% block container %}
+  <h2 class="mt-3 mx-2 py-2 bg-dark text-info rounded mb-4"> DIET Annual Sports Results </h2>
+  {% for rslt in rslts %}
+  <h3 class="text-decoration-underline"> {{ rslt }} </h3>
+  <table class="table table-bordered border-primary table-striped mb-4">
+    <thead>
+      <tr>
+        <th class="p-0">Rank</th>
+        <th class="p-0">No.</th>
+        <th class="p-0">Name</th>
+        <th class="p-0">Cat</th>
+        <th class="p-0">Roll</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-0"> 🥇 </td>
+        <td class="p-0"> {{ rslt.first.pk|add:100 }} </td>
+        <td class="p-0"> {{ rslt.first.name }} </td>
+        <td class="p-0"> {{ rslt.first.category }} </td>
+        <td class="p-0"> {{ rslt.first.roll }} </td>
+      </tr>
+      <tr>
+        <td class="p-0"> 🥈 </td>
+        <td class="p-0"> {{ rslt.second.pk|add:100 }} </td>
+        <td class="p-0"> {{ rslt.second.name }} </td>
+        <td class="p-0"> {{ rslt.second.category }} </td>
+        <td class="p-0"> {{ rslt.second.roll }} </td>
+      </tr>
+      <tr>
+        <td class="p-0"> 🥉 </td>
+        <td class="p-0"> {{ rslt.third.pk|add:100 }} </td>
+        <td class="p-0"> {{ rslt.third.name }} </td>
+        <td class="p-0"> {{ rslt.third.category }} </td>
+        <td class="p-0"> {{ rslt.third.roll }} </td>
+      </tr>
+    </tbody>
+  </table>
+  {% endfor %}
+{% endblock %}

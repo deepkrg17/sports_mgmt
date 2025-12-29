@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Event, Participation, Student
+from .models import Event, EventRanking, Participation, Student
 
 
 class ParticipationInline(admin.TabularInline):
@@ -9,6 +9,7 @@ class ParticipationInline(admin.TabularInline):
     extra = 4
 
 
+@admin.register(Participation)
 class ParticipationAdmin(admin.ModelAdmin):
     list_display = ("event", "student", "result")
     list_filter = ("event", "student__gender", "student__category")
@@ -16,16 +17,20 @@ class ParticipationAdmin(admin.ModelAdmin):
     ordering = ("event",)
 
 
+@admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
     list_display = ("name", "time", "type")
     list_filter = ("type",)
 
 
+@admin.register(Student)
 class StudentAdmin(admin.ModelAdmin):
     list_display = ("name", "gender", "category", "roll")
     inlines = (ParticipationInline,)
+    search_fields = ("pk", "name", "roll")
 
 
-admin.site.register(Student, StudentAdmin)
-admin.site.register(Event, EventAdmin)
-admin.site.register(Participation, ParticipationAdmin)
+@admin.register(EventRanking)
+class EventRankingAdmin(admin.ModelAdmin):
+    list_display = ("event", "category", "gender")
+    autocomplete_fields = ("first", "second", "third")

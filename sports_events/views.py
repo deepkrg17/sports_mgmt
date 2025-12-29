@@ -1,6 +1,6 @@
 from django.shortcuts import render
 
-from .models import Event, Student
+from .models import Event, EventRanking, Student
 
 
 def index(request):
@@ -31,3 +31,8 @@ def event(request, id):
     context["partcptns"] = entries
 
     return render(request, "tableview.html", context)
+
+
+def results(request):
+    rslts = EventRanking.objects.all().order_by("event", "-category", "-gender")
+    return render(request, "results.html", {"rslts": rslts})
